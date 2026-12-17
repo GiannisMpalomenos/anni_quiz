@@ -1,0 +1,6 @@
+{
+  "name": "Το Κουίζ της Επετείου Μας",
+  "description": "Ρομαντική ιστοσελίδα επετειακού κουίζ αναμνήσεων με φωτογραφίες Polaroid, ιστορίες σχέσης και μουσική υπόκρουση.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

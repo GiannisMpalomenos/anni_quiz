@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --color-midnight: #0A0F1D;
+  --color-velvet: #131B2E;
+  --color-velvet-light: #1B253E;
+  --color-pearl: #F6F0E4;
+  --color-champagne: #B9AF9D;
+  --color-gold: #D4AF37;
+  --color-gold-bright: #E7C86A;
+  --color-gold-dark: #B08B23;
+  --color-emerald-soft: #4EA885;
+  --color-emerald-tint: rgba(78, 168, 133, 0.14);
+  --color-rose-deep: #C96A7D;
+  --color-rose-tint: rgba(201, 106, 125, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-midnight);
+    color: var(--color-pearl);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-midnight);
+    color: var(--color-pearl);
+    letter-spacing: 0.01em;
+    background-image:
+      radial-gradient(circle at 18% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 82% 80%, rgba(231, 200, 106, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(27, 37, 62, 0.45) 0%, transparent 70%);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+.candle-card-shadow {
+  box-shadow:
+    0 14px 36px -10px rgba(0, 0, 0, 0.65),
+    0 0 24px -8px rgba(212, 175, 55, 0.12);
+}
+
+.candle-card-shadow-hover {
+  box-shadow:
+    0 20px 44px -10px rgba(0, 0, 0, 0.75),
+    0 0 32px -6px rgba(212, 175, 55, 0.22);
+}
+
+@keyframes candle-flicker {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-1px);
+  }
+}
+
+@keyframes ember-float {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateY(-10px);
+  }
+}
+
+.animate-candle-flicker {
+  animation: candle-flicker 3.2s ease-in-out infinite;
+}
+
+.animate-ember-float {
+  animation: ember-float 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-candle-flicker,
+  .animate-ember-float {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
